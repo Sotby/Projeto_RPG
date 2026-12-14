@@ -22,26 +22,29 @@ public class Arena {
         return derrotas_barbaro;
     }
     public void cadastro(int classe, String nome){
-        if(n_personagens < arena.length){
-            switch(classe){
-                case 1:
-                    arena[n_personagens] = new Arqueiro(nome);
-                break;
-                case 2:
-                    arena[n_personagens] = new Barbaro(nome);
-                break;
-                case 3:
-                    arena[n_personagens] = new Guerreiro(nome);
-                break;
-                case 4:
-                    arena[n_personagens] = new Mago(nome);
-                break;
+        if(busca(nome) == -1){
+            if(n_personagens < arena.length){
+                switch(classe){
+                    case 1:
+                        arena[n_personagens] = new Arqueiro(nome);
+                    break;
+                    case 2:
+                        arena[n_personagens] = new Barbaro(nome);
+                    break;
+                    case 3:
+                        arena[n_personagens] = new Guerreiro(nome);
+                    break;
+                    case 4:
+                        arena[n_personagens] = new Mago(nome);
+                    break;
+                }
+                n_personagens++;
+            } else {
+                System.err.println("Arena Lotada");
             }
-            n_personagens++;
         } else {
-            System.err.println("Arena Cheia");
+            System.err.println("Nome ja cadastrado");
         }
-         
     }
     public int busca(String nome){
         for(int i = 0; i < n_personagens; i++){
@@ -53,22 +56,30 @@ public class Arena {
     }
     public void ataque(int atacante, String nome){
         int p_alvo = busca(nome);
-        int dano = arena[atacante].calcularDano();
-        this.total_de_dano += arena[p_alvo].receberDano(dano);
-        if(arena[p_alvo].getVida() == 0){
-            arena[atacante].ganharExp(arena[p_alvo].getNivel());
-            if(arena[p_alvo] instanceof Arqueiro){
-                this.derrotas_arqueiro++;
+        if(p_alvo == -1){
+            if(atacante != p_alvo){
+                int dano = arena[atacante].calcularDano();
+                this.total_de_dano += arena[p_alvo].receberDano(dano);
+                if(arena[p_alvo].getVida() == 0){
+                    arena[atacante].ganharExp(arena[p_alvo].getNivel());
+                    if(arena[p_alvo] instanceof Arqueiro){
+                        this.derrotas_arqueiro++;
+                    }
+                    if(arena[p_alvo] instanceof Barbaro){
+                        this.derrotas_barbaro++;
+                    }
+                    if(arena[p_alvo] instanceof Guerreiro){
+                        this.derrotas_guerreiro++;
+                    }
+                    if(arena[p_alvo] instanceof Mago){
+                        this.derrotas_mago++;
+                    }
+                }
+            } else {
+                System.err.println("Não pode atacar a si mesmo!");
             }
-            if(arena[p_alvo] instanceof Barbaro){
-                this.derrotas_barbaro++;
-            }
-            if(arena[p_alvo] instanceof Guerreiro){
-                this.derrotas_guerreiro++;
-            }
-            if(arena[p_alvo] instanceof Mago){
-                this.derrotas_mago++;
-            }
+        } else {
+            System.err.println("Personagem não encontrado");
         }
     }
     public void listar(){
