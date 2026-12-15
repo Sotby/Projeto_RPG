@@ -2,7 +2,7 @@ public class Arqueiro extends Personagem {
     private int precisao = 0;
     Arqueiro(String nome){
         super(nome);
-        this.setVidainicial(50);
+        this.setVidainicial(50 + 10 * this.getNivel());
         this.setDefesa(5);
     }
     public int getPrecisao(){

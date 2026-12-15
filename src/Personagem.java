@@ -40,7 +40,8 @@ public class Personagem {
     }
     public int receberDano(int dano){
         if(dano < 0){
-            return 0;
+            this.vida--;
+            return 1;
         }
         if(dano > vida){
             int dano_efetivo = this.vida;
@@ -89,6 +90,7 @@ public class Personagem {
         this.nivel++;
         this.exp -= this.maxexp;
         this.maxexp = 20 + this.nivel * 10;
+        atualizarVidamaxima();
     }
     public int ganharExp(int lvlenemy){
         if(lvlenemy < 1){
@@ -98,7 +100,6 @@ public class Personagem {
         while(this.exp > this.maxexp){
             subir_nivel();
         }
-        this.exp+=exp;
         return 0;
     }
     public String toString(){

@@ -2,8 +2,8 @@ public class Mago extends Personagem {
     private int poderMagico = 0;
     Mago(String nome){
         super(nome);
+        this.setVidainicial(40 + 10 * this.getNivel());
         this.setDefesa(3);
-        this.setVidainicial(40);
     }
     public int getPoderMagico(){
         return poderMagico;

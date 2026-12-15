@@ -2,7 +2,7 @@ public class Barbaro extends Personagem {
     private int furia = 0;
     Barbaro(String nome){
         super(nome);
-        this.setVidainicial(70);
+        this.setVidainicial(70 + 10 * this.getNivel());
         this.setDefesa(4);
     }
     public int getFuria(){
