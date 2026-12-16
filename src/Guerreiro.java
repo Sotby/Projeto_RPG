@@ -1,9 +1,7 @@
 public class Guerreiro extends Personagem {
-    private int forca = 0;
-    Guerreiro(String nome){
-        super(nome);
-        this.setVidainicial(60 + 10*this.getNivel());
-        this.setDefesa(8);
+    private int forca = 2;
+    Guerreiro(String nome, int afiliacao){
+        super(nome,60,8,afiliacao);
     }
     public int getForca(){
         return forca;
